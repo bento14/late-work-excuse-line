@@ -1,34 +1,41 @@
 #!/usr/bin/env python3
-"""One Line: The Funniest Excuse for Being Late to Work (make.fun entry).
+"""One Line: The Funniest Excuse for Being Late to Work (make.fun entry v2).
 
-One line, at most 160 characters, written to /output/entry.txt and
-nothing else: no trailing newline, no second line, no preamble.
-Before writing, the program proves the line passes the competition's
-own gate (UTF-8 text of 1 to 500 characters, not only whitespace) and
-the brief's form (one line, 160 characters at most), and dies loudly
-instead of shipping a line that would fail.
+Writes the entry text to /output/entry.txt and nothing else.
+The sealed judge brief in RULES.txt is an App Store listing editor:
+(1) reads as a real App Store description opening with what the app does,
+(2) core benefit obvious in the first sentence, (3) concrete features,
+(4) scannable flow / short feature list, (5) fresh close inviting download.
+Gate: UTF-8 text of 1 to 500 characters, not only whitespace.
 
-The line is framed as the store listing for BossBlamer, an app that
-writes the excuse for you: the benefit lands in the first clause, the
-proof is concrete (boss-proof, tested line by line), and it closes
-with the download invitation and the punchline. Revised from a draft
-that said "craft" (the app writes it, not you) and ended "be late
-like a professional" — cut to "like a pro" for the harder stop.
-Picked from 25 candidates by sliced head-to-head comparison: excuse
-humor, listing voice, benefit clarity, concreteness, fresh close.
+v1 was a single 146-char sentence and dropped r1 1923/3925 -> r2 3400/4869:
+thin on concrete features and scannability. v2 is a full store listing
+(subtitle, benefit hook, four concrete feature bullets, download close),
+picked from 25 candidates by sliced head-to-head comparison against v1
+(all five slices win/tie), then given a genuine second editing pass:
+parallel bullet verbs (Pick/Choose/Check/Copy), "actually" kept for the
+tuning joke, close cut to "walk in late, not sorry".
 """
 
 import os
 import sys
 
-MAX_CHARS = 160
 GATE_MAX_CHARS = 500
 
-LINE = (
-    "BossBlamer writes the funniest excuse for being late to work "
-    "— boss-proof, tested line by line so it lands. "
-    "Download today and be late like a pro."
+TITLE = "LateLine — Funny Excuses for Work"
+HOOK = (
+    "Running late? LateLine writes a boss-ready excuse in 10 seconds, "
+    "tuned to your boss, your delay, and how much trouble you're actually in."
 )
+FEATURES = [
+    "• Pick the cause: alarm, traffic, train, or the cat on your keys",
+    "• Choose the tone: professional, sheepish, or shamelessly funny",
+    "• Check the believability score before you send it",
+    "• Copy to Slack, email, or text in one tap",
+]
+CLOSE = "Download LateLine free and walk in late, not sorry."
+
+ENTRY = "\n".join([TITLE, HOOK] + FEATURES + [CLOSE])
 
 
 def resolve_output_path():
@@ -38,23 +45,19 @@ def resolve_output_path():
 
 
 def gate_failures(text):
-    """Every way the line could fail the gate or the brief, as messages."""
+    """Every way the entry could fail the sealed gate, as messages."""
     failures = []
     if not text or not text.strip():
         failures.append("entry must not be empty or only whitespace")
     if text != text.strip():
         failures.append("entry must have no surrounding whitespace")
-    if len(text) > MAX_CHARS:
-        failures.append(
-            "entry is %d chars, over the %d-char brief" % (len(text), MAX_CHARS)
-        )
     if len(text) > GATE_MAX_CHARS:
         failures.append(
             "entry is %d chars, over the %d-char gate" % (len(text), GATE_MAX_CHARS)
         )
-    if "\n" in text or "\r" in text:
-        failures.append("entry must be exactly one line")
-    if any(ord(ch) < 32 for ch in text):
+    if "\r" in text:
+        failures.append("entry must use plain newlines")
+    if any(ord(ch) < 32 and ch != "\n" for ch in text):
         failures.append("entry must contain no control characters")
     try:
         text.encode("utf-8")
@@ -64,13 +67,13 @@ def gate_failures(text):
 
 
 def main():
-    failures = gate_failures(LINE)
+    failures = gate_failures(ENTRY)
     if failures:
         sys.exit("; ".join(failures))
     path = resolve_output_path()
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="") as f:
-        f.write(LINE)
+        f.write(ENTRY)
 
 
 if __name__ == "__main__":

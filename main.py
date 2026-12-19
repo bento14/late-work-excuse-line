@@ -44,9 +44,28 @@ def resolve_output_path():
     return os.path.join(out_dir, "entry.txt")
 
 
+def listing_failures():
+    """Structural checks for the sealed listing criteria (C1/C4).
+
+    Second-pass improvement after running v2 locally: the listing must
+    keep its subtitle first, exactly four scannable feature bullets, and
+    a download close last, or it stops reading as a store listing.
+    """
+    failures = []
+    lines = ENTRY.split("\n")
+    if lines[0] != TITLE or "—" not in TITLE:
+        failures.append("listing must open with its subtitle title")
+    bullets = [ln for ln in lines if ln.startswith("• ")]
+    if len(bullets) != 4:
+        failures.append("listing must carry exactly four feature bullets")
+    if not lines[-1].startswith("Download "):
+        failures.append("listing must close by inviting the download")
+    return failures
+
+
 def gate_failures(text):
     """Every way the entry could fail the sealed gate, as messages."""
-    failures = []
+    failures = listing_failures()
     if not text or not text.strip():
         failures.append("entry must not be empty or only whitespace")
     if text != text.strip():

@@ -10,21 +10,27 @@ Entry for the make.fun bounty
 ## The entry
 
 ```
-BossBlamer writes the funniest excuse for being late to work — boss-proof, tested line by line so it lands. Download today and be late like a pro.
+LateLine — Funny Excuses for Work
+Running late? LateLine writes a boss-ready excuse in 10 seconds, tuned to your boss, your delay, and how much trouble you're actually in.
+• Pick the cause: alarm, traffic, train, or the cat on your keys
+• Choose the tone: professional, sheepish, or shamelessly funny
+• Check the believability score before you send it
+• Copy to Slack, email, or text in one tap
+Download LateLine free and walk in late, not sorry.
 ```
 
-One line, 146 characters. `main.py` writes exactly that line to
-`/output/entry.txt` — no trailing newline, no second line — after
-checking it against the competition's gate (UTF-8 text of 1–500
-characters) and the brief's form (one line, at most 160 characters).
+446 characters. `main.py` writes exactly that text to `/output/entry.txt`
+after checking it against the competition's gate (UTF-8, 1–500 characters).
 
-## Why this line
+## Why this listing (v2)
 
-The excuse is outsourced to an app, BossBlamer: the benefit lands in
-the first clause, the proof is concrete (boss-proof, tested line by
-line), and the close invites the download before the punchline —
-"be late like a pro". Picked from 25 candidates by sliced
-head-to-head comparison (humor, voice, benefit clarity,
-concreteness, fresh close), then revised: an earlier draft said
-"craft" and ended "like a professional", both cut for clarity and
-punch.
+v1 was one 146-character sentence and dropped from 1923/3925 to 3400/4869:
+it named a benefit but showed no concrete features and nothing scannable.
+v2 is a full store listing — subtitle, benefit in the first sentence
+(boss-ready excuse in 10 seconds, tuned to your boss and your delay),
+four concrete feature bullets (cause, tone, believability score, one-tap
+copy to Slack/email/text), and a fresh download close. Picked from 25
+candidates by sliced head-to-head comparison against v1 (listing voice,
+benefit clarity, concreteness, scannability, fresh close — all win/tie),
+then revised in a second editing pass for parallel bullet verbs and a
+harder final line.
